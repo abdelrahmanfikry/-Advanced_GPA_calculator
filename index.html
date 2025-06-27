@@ -1741,7 +1741,7 @@
     <!-- نافذة منبثقة للتسجيل/الدخول -->
     <div id="auth-modal-bg" class="modal-bg" style="display:none;">
       <div class="modal" style="position:relative;">
-        <button class="close-modal" onclick="document.getElementById('auth-modal-bg').style.display='none';document.body.style.overflow='';">&times;</button>
+        <button class="close-modal" onclick="document.getElementById('auth-modal-bg').style.display='none';document.getElementById('auth-modal-bg').style.zIndex='1000';document.body.style.overflow='';">&times;</button>
         <h2>Sign In or Create Account</h2>
         <input type="email" id="modal-email" placeholder="Email" autocomplete="username" />
         <input type="password" id="modal-password" placeholder="Password" autocomplete="current-password" />
@@ -1900,6 +1900,7 @@
               modalPassword.value = '';
               modalAuthError.textContent = '';
               authModalBg.style.display = 'flex';
+              authModalBg.style.zIndex = '1000';
               document.body.style.overflow = 'hidden';
             }
 
@@ -1946,7 +1947,7 @@
                     clearTimeout(timeout);
                     setTimeout(function(){
                       authModalBg.style.display = 'none';
-                  
+                      authModalBg.style.zIndex = '1000';
                       document.body.style.overflow = '';
                       loginInProgress = false;
                       if (loginLoaderWrapper) loginLoaderWrapper.style.display = 'none';
@@ -2057,7 +2058,8 @@
                 modalAuthError.textContent = 'تم التسجيل بنجاح';
                 setTimeout(function(){
                   authModalBg.style.display = 'none';
-                                    document.body.style.overflow = '';
+                  authModalBg.style.zIndex = '1000';
+                  document.body.style.overflow = '';
                   loginInProgress = false;
                   if (loginLoaderWrapper) loginLoaderWrapper.style.display = 'none';
                   if (loginLoaderSpinner) loginLoaderSpinner.classList.remove('active');
@@ -3227,6 +3229,7 @@ let gradePoints = {};
         document.getElementById('addGradeRow').onclick = function() {
           if (!isUserLoggedIn()) {
             document.getElementById('auth-modal-bg').style.display = 'flex';
+            document.getElementById('auth-modal-bg').style.zIndex = '4000';
             document.body.style.overflow = 'hidden';
             return;
           }
@@ -3258,6 +3261,7 @@ let gradePoints = {};
           if (e.target.classList.contains('remove-grade-row')) {
             if (!isUserLoggedIn()) {
               document.getElementById('auth-modal-bg').style.display = 'flex';
+              document.getElementById('auth-modal-bg').style.zIndex = '4000';
               document.body.style.overflow = 'hidden';
               e.preventDefault();
               return;
@@ -3271,6 +3275,7 @@ let gradePoints = {};
         document.getElementById('gradeScaleTbody').addEventListener('input', function(e) {
           if (!isUserLoggedIn()) {
             document.getElementById('auth-modal-bg').style.display = 'flex';
+            document.getElementById('auth-modal-bg').style.zIndex = '4000';
             document.body.style.overflow = 'hidden';
             e.target.blur();
             e.preventDefault();
